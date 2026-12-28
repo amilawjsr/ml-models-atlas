@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowRight, Compass, GitBranch, LayoutGrid, Scale } from 'lu
 import { getModelsByParadigm, getNextPrevModels, MODEL_MAP, MODELS, PARADIGMS } from './data';
 import type { ParadigmId } from './data/types';
 import { Header } from './components/Header';
+import { HeroInteractiveStage } from './components/HeroInteractiveStage';
+import { ModelArtwork } from './components/ModelArtwork';
 import { ModelCompare } from './components/ModelCompare';
 import { ModelDeepDive } from './components/ModelDeepDive';
-import { ModelGlyph } from './components/ModelGlyph';
 import { NavDrawer } from './components/NavDrawer';
 import { ProblemFinder } from './components/ProblemFinder';
 import { TaxonomyTreeD3 } from './components/TaxonomyTreeD3';
@@ -21,9 +22,7 @@ export function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedParadigm, setSelectedParadigm] = useState<ParadigmId | 'all'>('all');
-  const [viewMode, setViewMode] = useState<'grid' | 'tree'>(() =>
-    window.innerWidth >= 900 ? 'tree' : 'grid',
-  );
+  const [viewMode, setViewMode] = useState<'grid' | 'tree'>('grid');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -52,27 +51,19 @@ export function App() {
   const activeModel = modelMatch ? MODEL_MAP[modelMatch[1]] : undefined;
 
   useEffect(() => {
-    if (activeModel) {
-      document.title = `${activeModel.name} | ML Visual Atlas`;
-    } else if (pathname === '/finder') {
-      document.title = 'Problem → Model Finder | ML Visual Atlas';
-    } else if (pathname === '/compare') {
-      document.title = 'Compare Any 2 Models | ML Visual Atlas';
-    } else {
-      document.title = 'ML Models Visual Atlas — Every Machine Learning Model Decoded';
-    }
+    if (activeModel) document.title = `${activeModel.name} | ML Atlas`;
+    else if (pathname === '/finder') document.title = 'Finder | ML Atlas';
+    else if (pathname === '/compare') document.title = 'Compare | ML Atlas';
+    else document.title = 'ML Models Atlas — Interactive Visual Playground';
   }, [activeModel, pathname]);
 
   const filteredParadigms =
     selectedParadigm === 'all' ? PARADIGMS : PARADIGMS.filter((p) => p.id === selectedParadigm);
-
   const adjacent = activeModel ? getNextPrevModels(activeModel.id) : null;
 
   return (
     <div className="app-shell">
-      <a href="#page-title" className="skip-link visually-hidden">
-        Skip to main content
-      </a>
+      <a href="#page-title" className="skip-link visually-hidden">Skip to content</a>
 
       <Header
         currentPath={pathname}
@@ -103,17 +94,15 @@ export function App() {
           />
         ) : (
           <>
-            {/* Hero */}
+            {/* Interactive Above-the-Fold Hero */}
             <section className="hero">
               <div className="container hero-grid">
                 <div>
-                  <div className="hero-kicker">Interactive Visual Field Guide</div>
                   <h1 id="page-title" tabIndex={-1}>
-                    Every Machine Learning Model, Decoded Visually.
+                    Feel how every ML model works.
                   </h1>
                   <p className="hero-lead">
-                    No walls of textbook prose. Tap, drag, and play with live D3 simulations to see
-                    exact input-to-output flows, plain-English math, and where every model wins or breaks.
+                    Touch real simulations, animated data flows, and visual math — zero textbook walls.
                   </p>
                   <div className="hero-cta-row">
                     <a
@@ -121,7 +110,7 @@ export function App() {
                       className="btn btn-primary"
                       onClick={(e) => { e.preventDefault(); navigate('/model/transformer'); }}
                     >
-                      Start with Transformers <ArrowRight size={17} aria-hidden="true" />
+                      Launch Transformer <ArrowRight size={17} aria-hidden="true" />
                     </a>
                     <a
                       href="/finder"
@@ -130,56 +119,28 @@ export function App() {
                     >
                       <Compass size={17} aria-hidden="true" /> Model Finder
                     </a>
-                    <a
-                      href="/compare"
-                      className="btn btn-ghost"
-                      onClick={(e) => { e.preventDefault(); navigate('/compare'); }}
-                    >
-                      <Scale size={17} aria-hidden="true" /> Compare Any 2
-                    </a>
+                  </div>
+                  <div className="hero-meta-row" aria-label="Atlas scope">
+                    <span><strong>{MODELS.length}</strong> models</span>
+                    <span><strong>{PARADIGMS.length}</strong> paradigms</span>
+                    <span><strong>12</strong> live labs</span>
                   </div>
                 </div>
 
-                <div className="hero-stats" aria-label="Atlas coverage">
-                  <div>
-                    <div className="hero-stat-value">{MODELS.length}</div>
-                    <div className="hero-stat-label">Canonical Models</div>
-                  </div>
-                  <div>
-                    <div className="hero-stat-value">{PARADIGMS.length}</div>
-                    <div className="hero-stat-label">ML Paradigms</div>
-                  </div>
-                  <div>
-                    <div className="hero-stat-value">12</div>
-                    <div className="hero-stat-label">Interactive Labs</div>
-                  </div>
-                </div>
+                <HeroInteractiveStage theme={theme} />
               </div>
             </section>
 
-            {/* Taxonomy Explorer */}
+            {/* Visual Specimen Catalog */}
             <section className="container section-block" aria-labelledby="taxonomy-heading">
               <div className="section-header">
-                <div>
-                  <div className="section-eyebrow">Complete Taxonomy</div>
-                  <h2 id="taxonomy-heading">Explore All 7 Paradigms</h2>
-                </div>
-                <div className="segmented" role="group" aria-label="Taxonomy view mode">
-                  <button
-                    type="button"
-                    className="seg-btn"
-                    aria-pressed={viewMode === 'tree'}
-                    onClick={() => setViewMode('tree')}
-                  >
-                    <GitBranch size={16} aria-hidden="true" /> Tree Map
+                <h2 id="taxonomy-heading">Explore All 7 Paradigms</h2>
+                <div className="segmented" role="group" aria-label="View mode">
+                  <button type="button" className="seg-btn" aria-pressed={viewMode === 'grid'} onClick={() => setViewMode('grid')}>
+                    <LayoutGrid size={16} aria-hidden="true" /> Cards
                   </button>
-                  <button
-                    type="button"
-                    className="seg-btn"
-                    aria-pressed={viewMode === 'grid'}
-                    onClick={() => setViewMode('grid')}
-                  >
-                    <LayoutGrid size={16} aria-hidden="true" /> Card Atlas
+                  <button type="button" className="seg-btn" aria-pressed={viewMode === 'tree'} onClick={() => setViewMode('tree')}>
+                    <GitBranch size={16} aria-hidden="true" /> Map
                   </button>
                 </div>
               </div>
@@ -188,14 +149,9 @@ export function App() {
                 <TaxonomyTreeD3 onSelectModel={(id) => navigate(`/model/${id}`)} />
               )}
 
-              <div className="filter-strip" role="group" aria-label="Filter by ML paradigm">
-                <button
-                  type="button"
-                  className="filter-chip"
-                  aria-pressed={selectedParadigm === 'all'}
-                  onClick={() => setSelectedParadigm('all')}
-                >
-                  All 28 Models
+              <div className="filter-strip" role="group" aria-label="Filter by paradigm">
+                <button type="button" className="filter-chip" aria-pressed={selectedParadigm === 'all'} onClick={() => setSelectedParadigm('all')}>
+                  All 28
                 </button>
                 {PARADIGMS.map((p) => (
                   <button
@@ -217,9 +173,9 @@ export function App() {
                 return (
                   <section key={p.id} className="paradigm-section" data-paradigm={p.id}>
                     <div className="paradigm-head">
-                      <div>
+                      <div className="paradigm-title-row">
+                        <span className="paradigm-bar" aria-hidden="true" />
                         <h3>{p.name}</h3>
-                        <p className="muted" style={{ fontSize: '0.96rem', marginBlockStart: '0.2rem' }}>{p.tagline}</p>
                       </div>
                       <span className="paradigm-signal">{p.learningSignal}</span>
                     </div>
@@ -230,22 +186,21 @@ export function App() {
                           key={m.id}
                           href={`/model/${m.id}`}
                           className="model-card"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigate(`/model/${m.id}`);
-                          }}
+                          onClick={(e) => { e.preventDefault(); navigate(`/model/${m.id}`); }}
                         >
-                          <div className="model-card-top">
-                            <div className="model-glyph-box">
-                              <ModelGlyph engine={m.simEngine} />
-                            </div>
-                            <span className="model-card-tag">{m.year}</span>
+                          <div className="card-art">
+                            <ModelArtwork engine={m.simEngine} />
                           </div>
-                          <span className="model-card-title">{m.name}</span>
-                          <span className="model-card-desc">{m.tagline}</span>
-                          <div className="model-card-foot">
-                            <span>Play Lab &amp; Math</span>
-                            <ArrowRight size={16} aria-hidden="true" />
+                          <div className="card-body">
+                            <div className="card-meta">
+                              <span>{p.shortName}</span>
+                              <span>{m.year}</span>
+                            </div>
+                            <span className="card-title">{m.name}</span>
+                            <span className="card-hook">{m.tagline}</span>
+                            <span className="card-cta">
+                              Play Lab <ArrowRight size={15} aria-hidden="true" />
+                            </span>
                           </div>
                         </a>
                       ))}
@@ -260,60 +215,33 @@ export function App() {
 
       <footer className="site-footer">
         <div className="footer-inner">
-          <span>
-            <strong>ML Visual Atlas</strong> — 28 models · 7 paradigms · 12 live D3 visual labs
-          </span>
-          <span>Built with React, TypeScript, D3.js &amp; KaTeX</span>
+          <span><strong>ML Visual Atlas</strong> · 28 interactive models</span>
+          <span>React · TypeScript · D3.js · Canvas · KaTeX</span>
         </div>
       </footer>
 
-      {/* Mobile Bottom Prev / Atlas / Next Bar */}
       <nav className="mobile-bottom-nav" aria-label="Quick navigation">
         {adjacent ? (
           <>
-            <a
-              href={`/model/${adjacent.prev.id}`}
-              className="mobile-nav-btn"
-              onClick={(e) => { e.preventDefault(); navigate(`/model/${adjacent.prev.id}`); }}
-            >
-              <ArrowLeft size={16} aria-hidden="true" /> {adjacent.prev.shortName}
+            <a href={`/model/${adjacent.prev.id}`} className="mobile-nav-btn" onClick={(e) => { e.preventDefault(); navigate(`/model/${adjacent.prev.id}`); }}>
+              <ArrowLeft size={16} aria-hidden="true" /> <span className="mobile-nav-label">{adjacent.prev.shortName}</span>
             </a>
-            <a
-              href="/"
-              className="mobile-nav-btn is-center"
-              onClick={(e) => { e.preventDefault(); navigate('/'); }}
-            >
-              All 28
+            <a href="/" className="mobile-nav-btn is-center" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
+              <LayoutGrid size={15} aria-hidden="true" /> All 28
             </a>
-            <a
-              href={`/model/${adjacent.next.id}`}
-              className="mobile-nav-btn is-next"
-              onClick={(e) => { e.preventDefault(); navigate(`/model/${adjacent.next.id}`); }}
-            >
-              {adjacent.next.shortName} <ArrowRight size={16} aria-hidden="true" />
+            <a href={`/model/${adjacent.next.id}`} className="mobile-nav-btn is-next" onClick={(e) => { e.preventDefault(); navigate(`/model/${adjacent.next.id}`); }}>
+              <span className="mobile-nav-label">{adjacent.next.shortName}</span> <ArrowRight size={16} aria-hidden="true" />
             </a>
           </>
         ) : (
           <>
-            <a
-              href="/"
-              className="mobile-nav-btn"
-              onClick={(e) => { e.preventDefault(); navigate('/'); }}
-            >
+            <a href="/" className="mobile-nav-btn" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
               <LayoutGrid size={16} aria-hidden="true" /> Atlas
             </a>
-            <a
-              href="/finder"
-              className="mobile-nav-btn is-center"
-              onClick={(e) => { e.preventDefault(); navigate('/finder'); }}
-            >
+            <a href="/finder" className="mobile-nav-btn is-center" onClick={(e) => { e.preventDefault(); navigate('/finder'); }}>
               <Compass size={16} aria-hidden="true" /> Finder
             </a>
-            <a
-              href="/compare"
-              className="mobile-nav-btn is-next"
-              onClick={(e) => { e.preventDefault(); navigate('/compare'); }}
-            >
+            <a href="/compare" className="mobile-nav-btn is-next" onClick={(e) => { e.preventDefault(); navigate('/compare'); }}>
               <Scale size={16} aria-hidden="true" /> Compare
             </a>
           </>
