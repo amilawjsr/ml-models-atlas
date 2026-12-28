@@ -1,0 +1,201 @@
+@layer reset {
+  html, body, header, footer, main, nav, section, article, aside, div, dialog, figure, figcaption,
+  form, search, fieldset, ul, ol, li, dl, dt, dd, h1, h2, h3, h4, p, blockquote, pre,
+  a, button, input, select, textarea, label, span, strong, em, code, details, summary, svg, canvas {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img, svg, canvas {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    text-align: start;
+    overflow-x: clip;
+    min-block-size: 100svh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    color: var(--ink);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.45rem + 2.5vw, 3.6rem);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.38rem, 1.15rem + 0.9vw, 1.95rem);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.32rem);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+    max-inline-size: 58ch;
+    overflow-wrap: break-word;
+  }
+
+  code, kbd, pre, .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(a:any-link, button, input, select, summary, [tabindex='0']):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Tactile Apple-grade Range Sliders */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 2.25rem;
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  input[type='range']::-webkit-slider-runnable-track {
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
+    margin-block-start: -0.575rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg-surface);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+    transition: transform 0.12s ease;
+  }
+
+  input[type='range']:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+
+  input[type='range']::-moz-range-track {
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+
+  input[type='range']::-moz-range-thumb {
+    inline-size: 1.65rem;
+    block-size: 1.65rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg-surface);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+  }
+
+  [inert], [inert] * {
+    opacity: 0.5;
+    cursor: default;
+    user-select: none;
+  }
+
+  .katex-display {
+    margin: 0.35rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.45rem;
+    font-size: clamp(1.18rem, 1rem + 0.8vw, 1.65rem);
+  }
+
+  .katex {
+    font-size: 1.1em;
+  }
+}
+
+@layer utilities {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 200;
+    padding: 0.65rem 1.1rem;
+    background: var(--ink);
+    color: var(--bg-canvas);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .muted {
+    color: var(--ink-muted);
+  }
+}
