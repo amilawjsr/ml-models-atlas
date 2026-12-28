@@ -1,0 +1,243 @@
+@layer reset, base, theme, layout, components, utilities;
+
+@layer theme {
+  :root {
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-pill: 999px;
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Light literal palette — Editorial Scientific Field Guide */
+    --bg-canvas-light: #FAF8F4;
+    --bg-surface-light: #FFFFFF;
+    --bg-subtle-light: #F1EDE5;
+    --bg-elevated-light: #FFFFFF;
+    --ink-light: #181715;
+    --ink-secondary-light: #3D3933;
+    --ink-muted-light: #5C574E;
+    --border-light: #DDD6C9;
+    --border-strong-light: #B8AF9F;
+    --focus-light: #1B4FA8;
+    --ok-light: #146C43;
+    --ok-bg-light: #E8F4ED;
+    --no-light: #A62639;
+    --no-bg-light: #FAEBEF;
+    --shadow-light: 0 1px 2px rgba(24, 23, 21, 0.05), 0 8px 24px -10px rgba(24, 23, 21, 0.12);
+    --shadow-card-light: 0 1px 3px rgba(24, 23, 21, 0.06);
+
+    /* Dark literal palette — Warm Charcoal (NO purple on dark) */
+    --bg-canvas-dark: #131311;
+    --bg-surface-dark: #1C1B18;
+    --bg-subtle-dark: #252420;
+    --bg-elevated-dark: #23221E;
+    --ink-dark: #F3F0E8;
+    --ink-secondary-dark: #D5CFC4;
+    --ink-muted-dark: #ADA698;
+    --border-dark: #33312B;
+    --border-strong-dark: #4E4A41;
+    --focus-dark: #60A5FA;
+    --ok-dark: #4ADE80;
+    --ok-bg-dark: #162B20;
+    --no-dark: #FB7185;
+    --no-bg-dark: #2F191E;
+    --shadow-dark: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    --shadow-card-dark: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+    /* 7 Earth/Mineral Paradigm Accents */
+    --p-linear-light: #B85314;
+    --p-linear-dark: #F59E0B;
+    --p-linear-soft-light: #FBF0E6;
+    --p-linear-soft-dark: #2C2112;
+
+    --p-trees-light: #146C43;
+    --p-trees-dark: #34D399;
+    --p-trees-soft-light: #E8F4ED;
+    --p-trees-soft-dark: #132820;
+
+    --p-unsup-light: #0E6474;
+    --p-unsup-dark: #22D3EE;
+    --p-unsup-soft-light: #E5F3F5;
+    --p-unsup-soft-dark: #11262B;
+
+    --p-deep-light: #1B4FA8;
+    --p-deep-dark: #60A5FA;
+    --p-deep-soft-light: #EAF0FA;
+    --p-deep-soft-dark: #152236;
+
+    --p-seq-light: #B52B43;
+    --p-seq-dark: #FB7185;
+    --p-seq-soft-light: #FAEBEF;
+    --p-seq-soft-dark: #2E181D;
+
+    --p-gen-light: #9A5212;
+    --p-gen-dark: #FBBF24;
+    --p-gen-soft-light: #F9F0E3;
+    --p-gen-soft-dark: #2B2212;
+
+    --p-rl-light: #426324;
+    --p-rl-dark: #A3E635;
+    --p-rl-soft-light: #EDF3E6;
+    --p-rl-soft-dark: #1E2813;
+
+    /* Semantic defaults (fallback for browsers without light-dark()) */
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-subtle: var(--bg-subtle-light);
+    --bg-elevated: var(--bg-elevated-light);
+    --ink: var(--ink-light);
+    --ink-secondary: var(--ink-secondary-light);
+    --ink-muted: var(--ink-muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --focus-ring: var(--focus-light);
+    --color-ok: var(--ok-light);
+    --color-ok-bg: var(--ok-bg-light);
+    --color-no: var(--no-light);
+    --color-no-bg: var(--no-bg-light);
+    --shadow-md: var(--shadow-light);
+    --shadow-card: var(--shadow-card-light);
+
+    --p-linear: var(--p-linear-light);
+    --p-linear-soft: var(--p-linear-soft-light);
+    --p-trees: var(--p-trees-light);
+    --p-trees-soft: var(--p-trees-soft-light);
+    --p-unsup: var(--p-unsup-light);
+    --p-unsup-soft: var(--p-unsup-soft-light);
+    --p-deep: var(--p-deep-light);
+    --p-deep-soft: var(--p-deep-soft-light);
+    --p-seq: var(--p-seq-light);
+    --p-seq-soft: var(--p-seq-soft-light);
+    --p-gen: var(--p-gen-light);
+    --p-gen-soft: var(--p-gen-soft-light);
+    --p-rl: var(--p-rl-light);
+    --p-rl-soft: var(--p-rl-soft-light);
+
+    --accent: var(--p-linear);
+    --accent-soft: var(--p-linear-soft);
+
+    color-scheme: light dark;
+    accent-color: var(--p-linear);
+    scrollbar-color: var(--border-strong) var(--bg-subtle);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      --bg-canvas: var(--bg-canvas-dark);
+      --bg-surface: var(--bg-surface-dark);
+      --bg-subtle: var(--bg-subtle-dark);
+      --bg-elevated: var(--bg-elevated-dark);
+      --ink: var(--ink-dark);
+      --ink-secondary: var(--ink-secondary-dark);
+      --ink-muted: var(--ink-muted-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --focus-ring: var(--focus-dark);
+      --color-ok: var(--ok-dark);
+      --color-ok-bg: var(--ok-bg-dark);
+      --color-no: var(--no-dark);
+      --color-no-bg: var(--no-bg-dark);
+      --shadow-md: var(--shadow-dark);
+      --shadow-card: var(--shadow-card-dark);
+
+      --p-linear: var(--p-linear-dark);
+      --p-linear-soft: var(--p-linear-soft-dark);
+      --p-trees: var(--p-trees-dark);
+      --p-trees-soft: var(--p-trees-soft-dark);
+      --p-unsup: var(--p-unsup-dark);
+      --p-unsup-soft: var(--p-unsup-soft-dark);
+      --p-deep: var(--p-deep-dark);
+      --p-deep-soft: var(--p-deep-soft-dark);
+      --p-seq: var(--p-seq-dark);
+      --p-seq-soft: var(--p-seq-soft-dark);
+      --p-gen: var(--p-gen-dark);
+      --p-gen-soft: var(--p-gen-soft-dark);
+      --p-rl: var(--p-rl-dark);
+      --p-rl-soft: var(--p-rl-soft-dark);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+      --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+      --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+      --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+      --ink: light-dark(var(--ink-light), var(--ink-dark));
+      --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+      --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+      --focus-ring: light-dark(var(--focus-light), var(--focus-dark));
+      --color-ok: light-dark(var(--ok-light), var(--ok-dark));
+      --color-ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+      --color-no: light-dark(var(--no-light), var(--no-dark));
+      --color-no-bg: light-dark(var(--no-bg-light), var(--no-bg-dark));
+
+      --p-linear: light-dark(var(--p-linear-light), var(--p-linear-dark));
+      --p-linear-soft: light-dark(var(--p-linear-soft-light), var(--p-linear-soft-dark));
+      --p-trees: light-dark(var(--p-trees-light), var(--p-trees-dark));
+      --p-trees-soft: light-dark(var(--p-trees-soft-light), var(--p-trees-soft-dark));
+      --p-unsup: light-dark(var(--p-unsup-light), var(--p-unsup-dark));
+      --p-unsup-soft: light-dark(var(--p-unsup-soft-light), var(--p-unsup-soft-dark));
+      --p-deep: light-dark(var(--p-deep-light), var(--p-deep-dark));
+      --p-deep-soft: light-dark(var(--p-deep-soft-light), var(--p-deep-soft-dark));
+      --p-seq: light-dark(var(--p-seq-light), var(--p-seq-dark));
+      --p-seq-soft: light-dark(var(--p-seq-soft-light), var(--p-seq-soft-dark));
+      --p-gen: light-dark(var(--p-gen-light), var(--p-gen-dark));
+      --p-gen-soft: light-dark(var(--p-gen-soft-light), var(--p-gen-soft-dark));
+      --p-rl: light-dark(var(--p-rl-light), var(--p-rl-dark));
+      --p-rl-soft: light-dark(var(--p-rl-soft-light), var(--p-rl-soft-dark));
+    }
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --shadow-md: var(--shadow-light);
+    --shadow-card: var(--shadow-card-light);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --shadow-md: var(--shadow-dark);
+    --shadow-card: var(--shadow-card-dark);
+  }
+
+  /* Paradigm scoping helpers */
+  [data-paradigm='supervised-linear'] { --accent: var(--p-linear); --accent-soft: var(--p-linear-soft); }
+  [data-paradigm='supervised-trees']  { --accent: var(--p-trees);  --accent-soft: var(--p-trees-soft); }
+  [data-paradigm='unsupervised']      { --accent: var(--p-unsup);  --accent-soft: var(--p-unsup-soft); }
+  [data-paradigm='deep-core']         { --accent: var(--p-deep);   --accent-soft: var(--p-deep-soft); }
+  [data-paradigm='sequence-llm']      { --accent: var(--p-seq);    --accent-soft: var(--p-seq-soft); }
+  [data-paradigm='generative']        { --accent: var(--p-gen);    --accent-soft: var(--p-gen-soft); }
+  [data-paradigm='reinforcement']     { --accent: var(--p-rl);     --accent-soft: var(--p-rl-soft); }
+
+  @media (forced-colors: active) {
+    :root {
+      --bg-canvas: Canvas;
+      --bg-surface: Canvas;
+      --bg-subtle: Canvas;
+      --ink: CanvasText;
+      --ink-secondary: CanvasText;
+      --ink-muted: CanvasText;
+      --border: ButtonBorder;
+      --border-strong: ButtonBorder;
+      --focus-ring: Highlight;
+      --accent: Highlight;
+    }
+  }
+}

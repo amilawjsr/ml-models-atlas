@@ -1,0 +1,173 @@
+@layer reset {
+  html, body, header, footer, main, nav, section, article, aside, div, dialog, figure, figcaption,
+  form, search, fieldset, ul, ol, li, dl, dt, dd, h1, h2, h3, h4, p, blockquote, pre,
+  a, button, input, select, textarea, label, span, strong, em, code, details, summary, svg {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img, svg, canvas {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-align: start;
+    overflow-x: clip;
+    min-block-size: 100svh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 1.35rem + 2.1vw, 3.15rem);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.375rem);
+  }
+
+  p {
+    text-wrap: pretty;
+    max-inline-size: 62ch;
+    overflow-wrap: break-word;
+  }
+
+  code, kbd, pre, .mono {
+    font-family: var(--font-mono);
+  }
+
+  :where(a:any-link, button, input, select, summary, [tabindex='0']):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input[type='range'] {
+    accent-color: var(--accent);
+    cursor: pointer;
+    inline-size: 100%;
+    min-block-size: 2.25rem;
+  }
+
+  [inert], [inert] * {
+    opacity: 0.5;
+    cursor: default;
+    user-select: none;
+  }
+
+  /* KaTeX legibility & mobile scroll safety */
+  .katex-display {
+    margin: 0.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.45rem;
+    font-size: clamp(1.05rem, 0.92rem + 0.65vw, 1.4rem);
+  }
+
+  .katex {
+    font-size: 1.08em;
+  }
+
+  @media (pointer: coarse) {
+    button,
+    a.btn,
+    select,
+    summary {
+      min-block-size: 3rem;
+    }
+  }
+}
+
+@layer utilities {
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 200;
+    padding: 0.65rem 1.1rem;
+    background: var(--ink);
+    color: var(--bg-canvas);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .muted {
+    color: var(--ink-muted);
+  }
+
+  .sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+}
